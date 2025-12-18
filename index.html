@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Kalbim Sana Ait</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&display=swap');
+
+body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle, #1a0000, #000);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Playfair Display', serif;
+    color: #e6e6e6;
+    text-align: center;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.heart {
+    font-size: 120px;
+    cursor: pointer;
+    color: #8b0000;
+    text-shadow: 0 0 15px #400000;
+    animation: darkBeat 1.8s infinite;
+}
+
+@keyframes darkBeat {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.15); }
+    60% { transform: scale(0.95); }
+    100% { transform: scale(1); }
+}
+
+.text {
+    margin-top: 35px;
+    font-size: 22px;
+    max-width: 650px;
+    min-height: 80px;
+    line-height: 1.6;
+    opacity: 0;
+    transition: opacity 0.7s ease;
+    white-space: pre-line;
+}
+
+.text.show {
+    opacity: 1;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="heart" onclick="showMessage()">🖤</div>
+    <div class="text" id="msg">Kalbime dokun…</div>
+</div>
+
+<script>
+const messages = [
+    "Hayatında her an başarılı olan birisin.\nÇok güçlüsün ve her durumun üstesinden gelebileceğine tamamen inanıyorum.\nBu süreçte her an yanındayım <3",
+    
+    "Seninle vakit geçirmekten inanılmaz keyif alıyorum.\nBazen utanıyorum, bazen heyecanlanıyorum\nama her biri harika hissettiriyor.",
+    
+    "Bana tekrardan yazma kararı alıp yazdığın için teşekkür ederim.",
+    
+    "İYİ Kİ VARSIN NYUSAMMM<333"
+];
+
+let i = 0;
+
+function showMessage() {
+    const text = document.getElementById("msg");
+    text.classList.remove("show");
+
+    setTimeout(() => {
+        text.innerText = messages[i];
+        text.classList.add("show");
+        i = (i + 1) % messages.length;
+    }, 300);
+}
+</script>
+
+</body>
+</html>
